@@ -1,0 +1,99 @@
+NotZilla 98 - Novita'
+======================
+
+0.5 (10 dicembre 2026)
+----------------------
+  Open source
+  - NotZilla 98 diventa software libero con licenza MIT: codice sorgente
+    completo pubblico. Ideato e sviluppato da Antonio Mazzariello
+    (crediti nella finestra Informazioni, in README.TXT e LICENZE.TXT).
+  JavaScript (facoltativo, spento di default)
+  - Motore QuickJS (Fabrice Bellard, licenza MIT) con un DOM minimo:
+    Visualizza > JavaScript > Spento / Solo pagine vuote senza JavaScript
+    / Su tutte le pagine. Gli script girano in secondo piano dopo che la
+    pagina e' gia' visibile; tempo massimo 15 s e 16 MB di memoria
+    ([JavaScript] TempoMax e MemoriaMB in NOTZILLA.INI); Esc ferma subito.
+    Pensato per pagine semplici e jQuery; i siti pesanti restano in
+    Modalita' Lettura Testo. Tracker e pubblicita' non vengono scaricati.
+  Video
+  - Nuovo decoder OpenH264 2.6.0 (Cisco, licenza BSD) per i video H.264
+    Main e High; h264bsd resta per i video Baseline (YouTube itag 18).
+  - Lettore per file MP4 frammentati (quelli di PeerTube).
+  - PeerTube: ricerca con Sepia Search (sepiasearch.org), pagine video
+    con il link ">> Guarda il video qui", canali, playlist, account e
+    pagina iniziale di qualsiasi istanza, letti dalle API JSON.
+  - archive.org: ricerca, pagine degli elementi con l'elenco dei file e
+    il video piu' leggero pronto per il lettore, collezioni (es. film
+    d'epoca del Prelinger Archive).
+  - Indirizzi nzmp4:URL per aprire qualsiasi file MP4 nel lettore.
+  Preferiti
+  - Elenco di default riordinato: barra Links con Wikipedia, FrogFind,
+    68k.news, Google News, PeerTube, archive.org e Meteo; cartelle Retro
+    Web, Notizie, Ricerca & Sapere, Video, Community, Strumenti. I
+    preferiti aggiunti da te restano; i doppioni vengono tolti.
+  - Centro NotZilla: PeerTube e archive.org nell'elenco degli estrattori.
+  YouTube
+  - Il client TVHTML5 incorporato (provato) e' stato tolto: YouTube lo
+    rifiuta. L'accesso con i cookie resta facoltativo e spento.
+
+0.4 (10 dicembre 2026)
+----------------------
+  Nuovo
+  - Download manager (Strumenti > Download, Ctrl+J, pulsante Download):
+    i file .zip/.exe/.pdf si salvano su disco nella cartella scelta, con
+    avanzamento, velocita', tempo mancante, Ferma, Riprova con ripresa
+    (Range) e Apri cartella. Fino a 3 download insieme. L'ultima
+    cartella viene ricordata in NOTZILLA.INI [Download] Cartella.
+  - Tasto destro su un link: "Salva collegamento con nome...".
+  - Schede come Firefox: barra nuova con icona, titolo, pulsante X,
+    scheda attiva evidenziata, "+", trascinamento, menu sulla scheda
+    (Ricarica, Duplica, Copia indirizzo, Chiudi le altre, Chiudi a
+    destra, Riapri scheda chiusa). Fino a 12 schede.
+  - Link in nuova scheda: clic centrale o Ctrl+clic (in background),
+    Ctrl+Maiusc+clic (in primo piano); tasto destro: Apri in una nuova
+    scheda, in una scheda in background, in una nuova finestra.
+  - Scorciatoie Ctrl+Maiusc+T, Ctrl+1..9, Ctrl+PagSu/PagGiu'.
+  - Pacchetto di rilascio con NOTZILLA.INI di default, README.TXT e
+    CHANGELOG.TXT.
+  Video YouTube
+  - Client diretto VISIONOS aggiornato; NZVIDEO.LOG piu' dettagliato.
+  - Audio dei video: il decoder Helix AAC (licenza RPSL, incompatibile con
+    il freeware) e' sostituito dal decoder AAC PacketVideo di Android
+    (Apache 2.0).
+  - Lettore video: nuova modalita' "Overlay YUV (DirectDraw)", la scheda
+    video converte i colori e scala l'immagine in hardware; se manca,
+    ritorno automatico a 256 colori.
+  - Accesso a YouTube facoltativo con file cookies.txt (Strumenti >
+    Accesso a YouTube): client TV autenticato prima di quelli anonimi.
+  Licenza
+  - NotZilla 98 e' freeware. Nuovo file LICENZE.TXT con i termini e le
+    licenze di tutti i componenti inclusi.
+  Varie
+  - Il pulsante Download della barra apre la finestra Download; il
+    salvataggio nella Lista di lettura resta in File e con Ctrl+Maiusc+S.
+  - Barra schede senza COMCTL32: l'EXE non dipende piu' da quella DLL.
+
+0.3 (10 dicembre 2026)
+----------------------
+  - Interfaccia in 4 lingue (italiano, inglese, tedesco, spagnolo),
+    scelta al primo avvio e da Strumenti > Lingua.
+  - YouTube, Reddit e Wikipedia gestiti direttamente: pagine video,
+    canali e home da feed, Reddit .json con commenti, Wikipedia mobile.
+  - Estrattore di testo di emergenza al posto dell'avviso "Richiede
+    JavaScript" (anche pagine Wayback Machine).
+  - Video: elenco di istanze con ricerca automatica di istanze nuove,
+    poi richiesta diretta a YouTube; registro NZVIDEO.LOG.
+  - EXE meno "sospetto" per gli antivirus: informazioni di versione,
+    manifesto, build separata per Windows 10/11; dati accanto all'EXE o
+    in Documenti\NotZilla98.
+
+0.2
+---
+  - Motore "Moderno" (colori, tabelle, immagini) predefinito, immagini
+    on/off, dimensione del testo, modalita' lettura, schede, barra
+    indirizzi con completamento, moduli veri, copia/incolla.
+
+0.1
+---
+  - Prima versione: HTTPS con BearSSL, parser HTML a flusso, Preferiti,
+    Lista di lettura, Codice QR, Ponte Web.

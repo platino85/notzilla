@@ -1,0 +1,14 @@
+# build output and host test binaries
+build/
+*.o
+*.exe
+*.zip
+__pycache__/
+*.pyc
+# personal data the browser writes next to the exe: never commit
+NZCOOKIE.TXT
+NZVIDEO.LOG
+cookies.txt
+OFFLINE/
+DOWNLOAD/
+*.part

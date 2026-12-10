@@ -1,0 +1,14 @@
+PacketVideo MP4/AAC audio decoder (fixed point), Apache License 2.0
+(see NOTICE and the header of each file). Taken from the Android Open
+Source Project, platform/frameworks/av, tag android-4.1.2_r1,
+media/libstagefright/codecs/aacdec (Android's own SoftAAC.* wrapper left out).
+NotZilla 98 changes:
+- every .cpp file renamed to .c and built as C99 (the code is C);
+- new pv_c_compat.h (forced include: stdbool.h, OSCL_UNUSED_ARG, empty OSCL_IMPORT_REF /
+  OSCL_EXPORT_REF);
+- get_audio_specific_config.c: one C++-only cast "(eMP4AudioObjectType)"
+  written as "(tMP4AudioObjectType)".
+Built with the portable C multiply (fxp_mul32_c_equivalent.h): no ARM
+assembly, no MMX/SSE.
+- "__inline" helpers in the headers written as "static inline" (C++ inline
+  semantics would give duplicate symbols in C).

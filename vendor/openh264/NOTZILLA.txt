@@ -1,0 +1,28 @@
+OpenH264 2.6.0 decoder - as used by NotZilla 98
+================================================
+
+Source: https://github.com/cisco/openh264 (tag v2.6.0), BSD 2-Clause licence
+(see LICENSE). Only the decoder and the common code are kept:
+codec/api, codec/common, codec/decoder (the encoder, the console tools, the
+assembly code and the build files are left out).
+
+Why: h264bsd decodes H.264 Baseline only (YouTube itag 18). PeerTube,
+archive.org and most other sites use Main/High profile (CABAC, B frames,
+8x8 transform), which OpenH264 decodes. NotZilla keeps h264bsd for
+Baseline and uses OpenH264 for every other profile.
+
+Build: plain C++ without exceptions or RTTI (-fno-exceptions -fno-rtti
+-fno-threadsafe-statics), no assembly (X86_ASM not defined), i586 code.
+operator new/delete and __cxa_pure_virtual come from src/video_core.c, so
+no libstdc++ is linked.
+
+Changes made for NotZilla (marked "NotZilla" in the source):
+- common/src/WelsThreadLib.cpp: CreateThread gets a thread id variable
+  (Windows 95/98 fail the call with a NULL pointer).
+- common/src/welsCodecTrace.cpp: default trace level WELS_LOG_QUIET and a
+  silent default trace function (a GUI program has no stderr).
+- common/inc/version_gen.h written by hand (upstream generates it).
+- common/src/crt_util_safe_x.cpp replaced by crt_util_safe_x_nz.c (plain C:
+  MSVCRT _vsnprintf instead of MinGW's C99 printf, which brings P6
+  instructions and a GetModuleHandleW import; no 64-bit time functions,
+  which the Windows 98 MSVCRT.DLL lacks).

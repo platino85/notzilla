@@ -1,0 +1,7 @@
+QuickJS 2026-06-04 (Fabrice Bellard, Charlie Gordon) - MIT licence, see LICENSE.
+Source: https://github.com/bellard/quickjs (commit of 28 Nov 2026), only the engine files.
+NotZilla changes (both marked with NZ_NO_ATOMICS in quickjs.c):
+  - CONFIG_ATOMICS is not defined when NZ_NO_ATOMICS is set: Atomics/SharedArrayBuffer
+    need InitOnceExecuteOnce/ConditionVariable, which Windows 98 does not have;
+  - the call to js_atomics_free_waiters() in JS_FreeRuntime is under #ifdef CONFIG_ATOMICS.
+Maths/vsnprintf/gettimeofday for Win98 + Pentium: src/qjs_win98.c.
